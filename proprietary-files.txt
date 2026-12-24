@@ -16,6 +16,17 @@ vendor/lib/libqmi_csi.so
 vendor/lib/libqmi_encdec.so
 vendor/lib/libqmiservices.so
 
+# GPS QMI transport + DSI loader closure (stock V40010f).
+# gps.default.so -> libloc_ds_api.so -> libdsi_netctrl.so.
+# rmt_storage is D850/LP (798ebf01…), not stock KK (2d0dab4a… / ioprio_set).
+# Modem EFS must be served or MPSS watchdog-stalls and QMI_LOC never starts.
+bin/qmuxd
+bin/rmt_storage
+vendor/lib/libdsi_netctrl.so
+vendor/lib/libqdi.so
+vendor/lib/libnetmgr.so
+vendor/lib/libdsnetutils.so
+
 # Venus firmware (per-device — must match stock; v410 blobs are NOT universal)
 etc/firmware/venus.b00
 etc/firmware/venus.b01
